@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Ghisio | Especialista em Growth Marketing EdTech</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #ff6b35;
+            padding: 2px;
+            object-fit: cover;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .name-subtitle {
+            font-size: 14px;
+            color: #ff6b35;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .aprova-badge {
+            padding: 8px 16px;
+            background: rgba(255, 107, 53, 0.2);
+            border: 1px solid #ff6b35;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #ff6b35;
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(46, 125, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Experience Section */
+        .experience-section {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .experience-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #2e7dff);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 53, 0.4);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff6b35, #2e7dff);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .company-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .role {
+            font-size: 1rem;
+            color: #ff6b35;
+            font-weight: 500;
+        }
+
+        .period {
+            background: rgba(255, 107, 53, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #ff6b35;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .achievements {
+            margin-bottom: 30px;
+        }
+
+        .achievement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .achievement-icon {
+            width: 24px;
+            height: 24px;
+            background: #ff6b35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .achievement-text {
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .skills-section {
+            margin-bottom: 30px;
+        }
+
+        .skills-section h4 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(46, 125, 255, 0.2);
+            color: #2e7dff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(46, 125, 255, 0.3);
+        }
+
+        .impact {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(46, 125, 255, 0.1));
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .impact h4 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .impact p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Methodologies Section */
+        .methodologies-section {
+            padding: 80px 0;
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .methodologies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .methodology-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .methodology-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .methodology-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b35, #2e7dff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .methodology-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .methodology-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(46, 125, 255, 0.1));
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #ff6b35, #2e7dff);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-stats {
+                gap: 30px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .methodologies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .experience-card, .methodology-card {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="profile-section">
+                    <div class="profile-photo">
+                        <img src="https://raw.githubusercontent.com/jopaghisio/portfolio-apexbrands/main/1721224734913.jpg" alt="João Paulo Garavello Ghisio">
+                    </div>
+                    <div class="logo">
+                        João Paulo Garavello Ghisio
+                        <div class="name-subtitle">Especialista em Growth Marketing EdTech</div>
+                    </div>
+                </div>
+                <div class="aprova-badge">Portfólio para Aprova Total</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Marketing Manager EdTech</h1>
+                <p class="hero-subtitle">
+                    Especialista em performance marketing para plataformas educacionais com experiência comprovada 
+                    em escalar aquisição de estudantes, otimizar funis de conversão e aumentar LTV através de 
+                    estratégias data-driven multicanal.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Leads Educacionais</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">29.5%</div>
+                        <div class="stat-label">Open Rate Email</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100K+</div>
+                        <div class="stat-label">Base de Contatos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.2x</div>
+                        <div class="stat-label">ROAS Médio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Experiência em EdTech</h2>
+                <p class="section-subtitle">
+                    Histórico comprovado em escalar plataformas educacionais através de estratégias 
+                    de performance marketing e growth hacking.
+                </p>
+            </div>
+
+            <div class="experience-grid">
+                <!-- DOT Digital Group -->
+                <div class="experience-card">
+                    <div class="card-header">
+                        <div class="company-info">
+                            <div class="company-logo">DOT</div>
+                            <div>
+                                <div class="company-name">DOT Digital Group</div>
+                                <div class="role">Gerente de Marketing Performance</div>
+                            </div>
+                        </div>
+                        <div class="period">EdTech • B2B</div>
+                    </div>
+
+                    <div class="achievements">
+                        <div class="achievement">
+                            <div class="achievement-icon">📈</div>
+                            <div class="achievement-text">
+                                <strong>Aumento de 7.1% no open rate de emails</strong> (22.4% → 29.5%) com base de 100K+ contatos
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">👥</div>
+                            <div class="achievement-text">
+                                <strong>Liderança de time multidisciplinar</strong> com designers, analistas e copywriters
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">🎯</div>
+                            <div class="achievement-text">
+                                <strong>Implementação de segmentação avançada</strong> baseada em comportamento de aprendizado
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">🚀</div>
+                            <div class="achievement-text">
+                                <strong>Otimização de funis educacionais</strong> melhorando conversão de trial para assinatura
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">📊</div>
+                            <div class="achievement-text">
+                                <strong>Estruturação de dashboards</strong> para tracking de métricas de retenção de alunos
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-section">
+                        <h4>Ferramentas & Estratégias Utilizadas</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Email Marketing</span>
+                            <span class="skill-tag">Marketing Automation</span>
+                            <span class="skill-tag">A/B Testing</span>
+                            <span class="skill-tag">CRM Integration</span>
+                            <span class="skill-tag">Team Leadership</span>
+                            <span class="skill-tag">Lifecycle Marketing</span>
+                        </div>
+                    </div>
+
+                    <div class="impact">
+                        <h4>Impacto para EdTech</h4>
+                        <p>
+                            Liderei a reestruturação completa da estratégia de email marketing, coordenando uma equipe de 
+                            5 profissionais entre designers, analistas e copywriters. Implementei triggers comportamentais 
+                            baseados no progresso dos alunos, resultando em maior retenção e conversões mais qualificadas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experiência de Liderança Adicional -->
+                <div class="experience-card">
+                    <div class="card-header">
+                        <div class="company-info">
+                            <div class="company-logo">🎯</div>
+                            <div>
+                                <div class="company-name">Outras Experiências</div>
+                                <div class="role">Liderança em Marketing & Growth</div>
+                            </div>
+                        </div>
+                        <div class="period">Múltiplas Empresas</div>
+                    </div>
+
+                    <div class="achievements">
+                        <div class="achievement">
+                            <div class="achievement-icon">👨‍💼</div>
+                            <div class="achievement-text">
+                                <strong>Gestão de times multidisciplinares</strong> alinhando criativos, produto e comercial
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">📋</div>
+                            <div class="achievement-text">
+                                <strong>Implementação de rotinas de mensuração</strong> (CAC, LTV, ROI) para toda a equipe
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">🎓</div>
+                            <div class="achievement-text">
+                                <strong>Desenvolvimento de equipe</strong> em ferramentas de IA aplicadas ao marketing
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">⚙️</div>
+                            <div class="achievement-text">
+                                <strong>Estruturação de processos</strong> de CRO e automações de CRM
+                            </div>
+                        </div>
+                        <div class="achievement">
+                            <div class="achievement-icon">🚀</div>
+                            <div class="achievement-text">
+                                <strong>Escala de aquisição</strong> coordenando campanhas que geraram ~10.000 leads em 5 meses
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-section">
+                        <h4>Competências de Liderança</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Team Management</span>
+                            <span class="skill-tag">Strategic Planning</span>
+                            <span class="skill-tag">Process Optimization</span>
+                            <span class="skill-tag">Cross-team Alignment</span>
+                            <span class="skill-tag">Performance Coaching</span>
+                            <span class="skill-tag">Data-driven Decisions</span>
+                        </div>
+                    </div>
+
+                    <div class="impact">
+                        <h4>Perfil de Liderança</h4>
+                        <p>
+                            Experiência sólida em liderar equipes multidisciplinares, alinhando diferentes áreas 
+                            (criativo, produto, comercial) para campanhas de alta performance. Foco em desenvolver 
+                            profissionais através de mentoria em ferramentas de IA e metodologias data-driven, 
+                            sempre mantendo a equipe orientada a resultados mensuráveis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="methodologies-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Metodologias para EdTech</h2>
+                <p class="section-subtitle">
+                    Estratégias específicas para o mercado educacional que desenvolvi e aplico
+                </p>
+            </div>
+
+            <div class="methodologies-grid">
+                <div class="methodology-card">
+                    <div class="methodology-icon">📚</div>
+                    <h3 class="methodology-title">Student Journey Mapping</h3>
+                    <p class="methodology-description">
+                        Mapeamento completo da jornada do estudante desde descoberta até conclusão 
+                        do curso, identificando pontos de abandono e oportunidades de reengajamento.
+                    </p>
+                </div>
+
+                <div class="methodology-card">
+                    <div class="methodology-icon">🎯</div>
+                    <h3 class="methodology-title">Performance-Based Acquisition</h3>
+                    <p class="methodology-description">
+                        Estratégias de aquisição focadas em CAC sustentável e LTV alto, 
+                        segmentando por intenção de compra e perfil de aprendizado.
+                    </p>
+                </div>
+
+                <div class="methodology-card">
+                    <div class="methodology-icon">📈</div>
+                    <h3 class="methodology-title">Retention Marketing</h3>
+                    <p class="methodology-description">
+                        Automações de retenção baseadas em marcos de aprendizado, gamificação 
+                        e campanhas de reativação para reduzir churn rate.
+                    </p>
+                </div>
+
+                <div class="methodology-card">
+                    <div class="methodology-icon">🔄</div>
+                    <h3 class="methodology-title">CRO para Conversão</h3>
+                    <p class="methodology-description">
+                        Otimização contínua de landing pages, formulários de inscrição 
+                        e checkout para maximizar conversões de trial para paid.
+                    </p>
+                </div>
+
+                <div class="methodology-card">
+                    <div class="methodology-icon">📊</div>
+                    <h3 class="methodology-title">Data-Driven Insights</h3>
+                    <p class="methodology-description">
+                        Análise de dados comportamentais para identificar padrões de sucesso 
+                        dos alunos e otimizar campanhas de marketing baseadas em resultados de aprendizado.
+                    </p>
+                </div>
+
+                <div class="methodology-card">
+                    <div class="methodology-icon">🚀</div>
+                    <h3 class="methodology-title">Growth Loops</h3>
+                    <p class="methodology-description">
+                        Implementação de loops de crescimento orgânico através de referrals, 
+                        conteúdo gerado pelo usuário e programas de embaixadores.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Vamos Aprovar Mais Estudantes?</h2>
+                <p class="cta-text">
+                    Posso ajudar a Aprova Total a escalar ainda mais suas aprovações através de estratégias 
+                    de growth marketing específicas para educação. Que tal conversarmos sobre as oportunidades?
+                </p>
+                <button class="cta-button" onclick="window.open('https://wa.me/5548998603947?text=Olá João! Vi seu portfólio EdTech e gostaria de conversar sobre uma oportunidade na Aprova Total.', '_blank')">
+                    Vamos Conversar no WhatsApp 📱
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.experience-card, .methodology-card').forEach(card => {
+                card.style.animationPlayState = 'paused';
+                observer.observe(card);
+            });
+
+            // Hover effects
+            document.querySelectorAll('.achievement').forEach(achievement => {
+                achievement.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(10px)';
+                    this.style.backgroundColor = 'rgba(255, 107, 53, 0.1)';
+                });
+                
+                achievement.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                    this.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
